@@ -9,7 +9,7 @@ flowchart LR
     A[Supplier CSV] -->|upload to incoming/| B[(S3 bucket)]
     B -->|ObjectCreated event| C[Lambda<br/>Python 3.13]
     C -->|parsed orders| D[CloudWatch Logs]
-    E[GitHub Actions] -->|OIDC role, deploy on merge| C
+    E[GitHub Actions] -->|OIDC role, manual deploy| C
 ```
 
 1. A CSV is uploaded under the `incoming/` prefix.
@@ -24,7 +24,7 @@ Python, boto3, AWS Lambda, S3, IAM, CloudFormation, GitHub Actions
 
 - **No long-lived AWS keys.** GitHub Actions assumes an IAM role through OIDC and gets temporary credentials.
 - **Narrow Lambda permissions.** The execution role can write logs and read objects from this one bucket.
-- **Checks before merge.** Each pull request to `main` runs a Python syntax check. Merges to `main` deploy the new Lambda code.
+- **Checks before merge.** Each pull request to `main` runs a Python syntax check. Deployments are started by hand from the Actions tab.
 
 ## Repository layout
 
@@ -45,7 +45,7 @@ aws s3 cp sample-data/orders.csv s3://YOUR_BUCKET/incoming/orders.csv
 aws logs tail /aws/lambda/supplier-ingestion-processor-dev --follow
 ```
 
-The deployment workflow needs two GitHub repository variables: `AWS_DEPLOY_ROLE_ARN` and `AWS_REGION`.
+The deployment workflow is started by hand and needs two GitHub repository variables: `AWS_DEPLOY_ROLE_ARN` and `AWS_REGION`.
 
 ## Current limits
 
