@@ -1,0 +1,18 @@
+[project]
+name = "supplier-ingestion-pipeline"
+version = "1.0.0"
+description = "Event-driven AWS lakehouse for hospital supply orders"
+authors = [{ name = "Badal Shrestha" }]
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "jobs", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "jobs", "scripts"]
+markers = ["iceberg: needs to download the Iceberg library from Maven"]

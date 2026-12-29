@@ -1,0 +1,16 @@
+{
+  "format": "jsonl",
+  "date_format": "%m/%d/%Y",
+  "price_scale": 1,
+  "columns": {
+    "po_number": "purchaseOrder",
+    "line_number": "lineNumber",
+    "sku": "itemCode",
+    "quantity_ordered": "orderedQty",
+    "quantity_shipped": "shippedQty",
+    "unit_price": "unitPrice",
+    "order_date": "orderedOn",
+    "promised_date": "promisedOn",
+    "shipped_date": "shippedOn"
+  }
+}

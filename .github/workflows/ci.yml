@@ -1,25 +1,34 @@
-name: Supplier Pipeline CI
+name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    branches:
-      - main
+
+permissions:
+  contents: read
 
 jobs:
-
-  validate:
-    name: Validate Pipeline
+  test:
     runs-on: ubuntu-latest
-
+    env:
+      AWS_DEFAULT_REGION: us-east-1
     steps:
-
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: '3.13'
-
-      - name: Check Lambda Python syntax
-        run: python -m py_compile Lambda/handler.py
+          python-version: "3.11" # the version AWS Glue 5.0 uses
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version: "17"
+      - name: Install
+        run: make install
+      - name: Lint code and AWS template
+        run: make lint
+      - name: Test, with real Iceberg tables
+        run: make test
+      - name: Run the full pipeline
+        run: make demo
