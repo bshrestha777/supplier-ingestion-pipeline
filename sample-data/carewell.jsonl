@@ -1,0 +1,5 @@
+{"purchaseOrder": "CA00031", "lineNumber": 2, "itemCode": "MS-3002", "orderedQty": 40, "shippedQty": 40, "unitPrice": "27.30", "orderedOn": "01/17/2026", "promisedOn": "01/26/2026", "shippedOn": "01/26/2026"}
+{"purchaseOrder": "CA00033", "lineNumber": 1, "itemCode": "MS-3002", "orderedQty": 65, "shippedQty": 65, "unitPrice": "26.25", "orderedOn": "01/14/2026", "promisedOn": "01/19/2026", "shippedOn": "01/29/2026"}
+{"purchaseOrder": "CA00034", "lineNumber": 1, "itemCode": "MS-2002", "orderedQty": 180, "shippedQty": 139, "unitPrice": "6.20", "orderedOn": "01/18/2026", "promisedOn": "01/30/2026", "shippedOn": "01/29/2026"}
+{"purchaseOrder": "CA00035", "lineNumber": 3, "itemCode": "MS-2002", "orderedQty": 10, "shippedQty": 10, "unitPrice": "6.53", "orderedOn": "01/16/2026", "promisedOn": "01/21/2026", "shippedOn": "01/31/2026"}
+{"purchaseOrder": "CA00036", "lineNumber": 1, "itemCode": "MS-4002", "orderedQty": 180, "shippedQty": 180, "unitPrice": "40.69", "orderedOn": "01/15/2026", "promisedOn": "01/26/2026", "shippedOn": "01/31/2026"}

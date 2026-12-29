@@ -1,0 +1,17 @@
+{
+  "format": "csv",
+  "delimiter": ",",
+  "date_format": "%Y-%m-%d",
+  "price_scale": 1,
+  "columns": {
+    "po_number": "po_number",
+    "line_number": "line",
+    "sku": "sku",
+    "quantity_ordered": "qty_ordered",
+    "quantity_shipped": "qty_shipped",
+    "unit_price": "unit_price",
+    "order_date": "order_date",
+    "promised_date": "promised_date",
+    "shipped_date": "ship_date"
+  }
+}

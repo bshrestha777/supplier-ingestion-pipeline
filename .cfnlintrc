@@ -1,0 +1,2 @@
+ignore_checks:
+  - W3002 # local code paths are uploaded by `aws cloudformation package`
