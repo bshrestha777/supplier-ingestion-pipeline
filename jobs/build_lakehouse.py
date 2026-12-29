@@ -124,6 +124,9 @@ def run(spark: SparkSession, root: str, database: str, since: str | None = None)
     for name, report in reports.items():
         report.writeTo(f"{database}.{name}").using("iceberg").createOrReplace()
 
+    # Spark reuses cached data by path, so a later run would miss new files without this.
+    lines.unpersist()
+
 
 def maintain(spark: SparkSession, catalog: str, table: str) -> None:
     """Combine small files, which merges create over time."""
